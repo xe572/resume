@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>曾仲仙 - 个人简历</title>
+    <style>
+        /* 重置样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* 全局样式 */
+        body {
+            font-family: Arial, 'Microsoft YaHei', sans-serif;
+            color: #333333;
+            line-height: 1.6;
+            background-color: #FFFFFF;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 导航栏样式 */
+        nav {
+            background-color: #FFFFFF;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1E40AF;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333333;
+            font-size: 14px;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #1E40AF;
+        }
+
+        /* Banner样式 */
+        .banner {
+            background-color: #F3F4F6;
+            padding: 120px 0 80px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .banner h1 {
+            font-size: 36px;
+            color: #1E40AF;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .banner p {
+            font-size: 18px;
+            color: #666666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* 通用章节样式 */
+        section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            font-size: 18px;
+            color: #1E40AF;
+            font-weight: bold;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .section-content {
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* 个人介绍样式 */
+        .intro {
+            background-color: #FFFFFF;
+        }
+
+        .intro-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* 教育经历样式 */
+        .education {
+            background-color: #F3F4F6;
+        }
+
+        .education-item {
+            background-color: #FFFFFF;
+            border: 1px solid #E5E7EB;
+            border-radius: 5px;
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .education-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .education-time {
+            color: #1E40AF;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .education-school {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .education-details {
+            color: #666666;
+        }
+
+        /* 工作经历样式 */
+        .experience-item {
+            background-color: #FFFFFF;
+            border: 1px solid #E5E7EB;
+            border-radius: 5px;
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .experience-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .experience-time {
+            color: #1E40AF;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .experience-company {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .experience-position {
+            color: #666666;
+            margin-bottom: 15px;
+        }
+
+        .experience-description {
+            color: #333333;
+        }
+
+        /* 技能样式 */
+        .skills {
+            background-color: #FFFFFF;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .skill-item {
+            background-color: #F3F4F6;
+            border: 1px solid #E5E7EB;
+            border-radius: 5px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .skill-item:hover {
+            background-color: #1E40AF;
+            color: #FFFFFF;
+            transform: translateY(-2px);
+        }
+
+        .skill-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+
+        .skill-level {
+            font-size: 14px;
+            color: #666666;
+        }
+
+        .skill-item:hover .skill-level {
+            color: #FFFFFF;
+        }
+
+        /* 联系方式样式 */
+        .contact {
+            background-color: #F3F4F6;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-item {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .contact-icon {
+            font-size: 24px;
+            color: #1E40AF;
+            margin-bottom: 10px;
+        }
+
+        .contact-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+
+        .contact-detail {
+            color: #666666;
+            font-size: 14px;
+        }
+
+        /* 页脚样式 */
+        footer {
+            background-color: #1E40AF;
+            color: #FFFFFF;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 12px;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 15px;
+            }
+            
+            .banner h1 {
+                font-size: 28px;
+            }
+            
+            .banner p {
+                font-size: 16px;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav>
+        <div class="container nav-container">
+            <div class="logo">曾仲仙</div>
+            <ul class="nav-links">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#intro">介绍</a></li>
+                <li><a href="#education">教育</a></li>
+                <li><a href="#experience">经历</a></li>
+                <li><a href="#skills">技能</a></li>
+                <li><a href="#contact">联系</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Banner区域 -->
+    <section id="home" class="banner">
+        <div class="container">
+            <h1>曾仲仙</h1>
+            <p>前端开发工程师 | 3年互联网行业项目经验，擅长需求落地与跨团队协作</p>
+        </div>
+    </section>
+
+    <!-- 个人介绍 -->
+    <section id="intro" class="intro">
+        <div class="container">
+            <h2 class="section-title">个人介绍</h2>
+            <div class="intro-content section-content">
+                <p>拥有3年互联网行业项目经验，专注于前端开发领域。擅长将业务需求转化为高质量的技术实现，具备优秀的跨团队协作能力。注重细节，热爱通过技术优化用户体验，追求代码的优雅与高效。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 教育经历 -->
+    <section id="education" class="education">
+        <div class="container">
+            <h2 class="section-title">教育经历</h2>
+            <div class="education-list">
+                <div class="education-item">
+                    <div class="education-time">2020.09 - 2024.06</div>
+                    <div class="education-school">武汉理工大学</div>
+                    <div class="education-details">计算机科学与技术专业 | 本科 | GPA 3.8/4.0 | 专业前5% | 校级奖学金</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 工作经历 -->
+    <section id="experience" class="experience">
+        <div class="container">
+            <h2 class="section-title">工作经历</h2>
+            <div class="experience-list">
+                <div class="experience-item">
+                    <div class="experience-time">2023.03 - 至今</div>
+                    <div class="experience-company">XX科技有限公司</div>
+                    <div class="experience-position">前端开发工程师</div>
+                    <div class="experience-description">
+                        <p>• 负责公司核心产品前端架构设计与开发</p>
+                        <p>• 优化页面加载性能，提升用户体验30%</p>
+                        <p>• 主导技术方案评审，推动团队技术标准化</p>
+                    </div>
+                </div>
+                <div class="experience-item">
+                    <div class="experience-time">2022.01 - 2023.02</div>
+                    <div class="experience-company">XX互联网公司</div>
+                    <div class="experience-position">前端开发工程师</div>
+                    <div class="experience-description">
+                        <p>• 参与多个B端管理系统开发，提升开发效率40%</p>
+                        <p>• 实现响应式设计，适配多种终端设备</p>
+                        <p>• 优化代码质量，减少线上bug 60%</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技能清单 -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <h2 class="section-title">技能清单</h2>
+            <div class="skills-grid">
+                <div class="skill-item">
+                    <div class="skill-name">HTML/CSS</div>
+                    <div class="skill-level">精通</div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">JavaScript</div>
+                    <div class="skill-level">熟练</div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">React</div>
+                    <div class="skill-level">熟练</div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">Vue.js</div>
+                    <div class="skill-level">熟练</div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">Node.js</div>
+                    <div class="skill-level">基础</div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">Python</div>
+                    <div class="skill-level">基础</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系方式 -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">联系方式</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div class="contact-title">邮箱</div>
+                    <div class="contact-detail">zengzhongxian@example.com</div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📱</div>
+                    <div class="contact-title">电话</div>
+                    <div class="contact-detail">138-XXXX-1234</div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div class="contact-title">地址</div>
+                    <div class="contact-detail">中国 湖北省 武汉市</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <p>© 2024 曾仲仙 版权所有</p>
+        </div>
+    </footer>
+
+    <script>
+        // 平滑滚动导航
+        document.querySelectorAll('.nav-links a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+            } else {
+                nav.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+            }
+        });
+
+        // 技能标签点击效果
+        document.querySelectorAll('.skill-item').forEach(skill => {
+            skill.addEventListener('click', function() {
+                this.style.backgroundColor = '#1A365D';
+                this.style.color = '#FFFFFF';
+                
+                setTimeout(() => {
+                    this.style.backgroundColor = '';
+                    this.style.color = '';
+                }, 300);
+            });
+        });
+
+        // 页面加载动画
+        window.addEventListener('load', function() {
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.5s ease';
+            
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
